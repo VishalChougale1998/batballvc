@@ -1,50 +1,3 @@
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
-// import CreateLeague from "./Pages/CreateLeague";
-
-// import Leagues from "./Pages/Leagues";
-// import RegisterPlayer from "./Pages/RegisterPlayer";
-// import Auction from "./Pages/Auction";
-// import Home from "./Pages/Home";
-// import Navbar from "./Components/Navbar";
-// import ViewLeagues from "./Pages/ViewLeagues";
-// import RegisterLeagues from "./Pages/RegisterLeagues";
-// import AdminLogin from "./Pages/AdminLogin";
-// // import FixedAdmin from "./Pages/FixedAdmin";
-// import FixedAdmin from "./Pages/FixedAdmin";
-// import Footer from "./Components/Footer";
-
-// function App() {
-//   return (
-//     <Router>
-
-//       <Navbar />
-
-//       {/* 🔥 FIXED WRAPPER */}
-//       <div style={{ minHeight: "80vh" }}>
-//         <Routes>
-//           <Route path="/" element={<Home />} />
-//           <Route path="/create-league" element={<CreateLeague />} />
-//           <Route path="/leagues" element={<Leagues />} />
-//           <Route path="/view-leagues" element={<ViewLeagues />} />
-//           <Route path="/register-leagues" element={<RegisterLeagues />} />
-//           <Route path="/admin" element={<AdminLogin />} />
-//           {/* <Route path="/admin-panel" element={<Admin />} /> */}
-//           <Route path="/admin-panel" element={<FixedAdmin />} />
-//           <Route path="/register/:leagueId" element={<RegisterPlayer />} />
-//           <Route path="/auction/:leagueId" element={<Auction />} />
-//         </Routes>
-//       </div>
-
-//       <Footer />
-
-//     </Router>
-//   );
-// }
-
-// export default App;
-
-// ==================================
 
 
 import { Routes, Route } from "react-router-dom";
@@ -60,6 +13,9 @@ import RegisterLeagues from "./Pages/RegisterLeagues";
 import AdminLogin from "./Pages/AdminLogin";
 import FixedAdmin from "./Pages/FixedAdmin";
 import Footer from "./Components/Footer";
+import LiveScore from "./Components/LiveScore";
+
+import MatchList from "./Pages/MatchList";
 
 function App() {
   return (
@@ -77,6 +33,15 @@ function App() {
           <Route path="/admin-panel" element={<FixedAdmin />} />
           <Route path="/register/:leagueId" element={<RegisterPlayer />} />
           <Route path="/auction/:leagueId" element={<Auction />} />
+          {/* newly added route for live score */}
+          <Route
+            path="/live-score/:matchId"
+            element={<LiveScore />}
+          />
+          <Route
+            path="/league-matches/:leagueId"
+            element={<MatchList />}
+          />
         </Routes>
       </div>
 

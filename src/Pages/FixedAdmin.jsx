@@ -13,6 +13,7 @@ const getImage = (img) => {
     return `${BASE_URL}/uploads/${img}`;
 };
 
+
 function FixedAdmin() {
     const navigate = useNavigate();
 
@@ -20,6 +21,48 @@ function FixedAdmin() {
     const [leagues, setLeagues] = useState([]);
     const [activeLeague, setActiveLeague] = useState("");
     const [bannerFile, setBannerFile] = useState(null);
+    // newly
+    const [matchLeagueId, setMatchLeagueId] = useState("");
+    const [teamA, setTeamA] = useState("");
+    const [teamB, setTeamB] = useState("");
+    // new
+    const [teams, setTeams] = useState([]);
+    // new
+
+    // const createMatch = async () => {
+    //     try {
+    //         const res = await fetch(`${BASE_URL}/api/matches`, {
+    //             method: "POST",
+    //             headers: {
+    //                 "Content-Type": "application/json",
+    //             },
+    //             body: JSON.stringify({
+    //                 leagueId: matchLeagueId,
+    //                 teamA,
+    //                 teamB,
+    //                 runs: 0,
+    //                 wickets: 0,
+    //                 overs: 0,
+    //                 lastBall: "",
+    //                 status: "LIVE",
+    //             }),
+    //         });
+
+    //         const data = await res.json();
+
+    //         alert("Match Created Successfully");
+
+    //         console.log(data);
+
+    //         setTeamA("");
+    //         setTeamB("");
+
+    //     } catch (err) {
+    //         console.error(err);
+    //         alert("Failed to create match");
+    //     }
+    // };
+    // newly
 
     const [league, setLeague] = useState({
         name: "",
@@ -32,6 +75,15 @@ function FixedAdmin() {
     useEffect(() => {
         fetchLeagues();
     }, []);
+    // new
+    useEffect(() => {
+
+        if (!matchLeagueId) return;
+
+        fetchTeams();
+
+    }, [matchLeagueId]);
+    // new
 
     const fetchLeagues = async () => {
         try {
@@ -42,6 +94,29 @@ function FixedAdmin() {
             console.error("Fetch leagues error:", err);
         }
     };
+    // new
+    const fetchTeams = async () => {
+
+        try {
+
+            const res = await fetch(
+                `${BASE_URL}/api/teams/${matchLeagueId}`
+            );
+
+            const data = await res.json();
+
+            console.log("Teams:", data);
+
+            setTeams(Array.isArray(data) ? data : []);
+
+        } catch (err) {
+
+            console.log(err);
+
+            setTeams([]);
+        }
+    };
+    // new
 
     // ✅ FIXED
     const fetchPlayers = async (leagueId) => {
@@ -314,6 +389,53 @@ function FixedAdmin() {
             alert("Update failed ❌");
         }
     };
+    // newly
+    const createMatch = async () => {
+        if (teamA === teamB) {
+
+            alert("Select different teams");
+
+            return;
+        }
+        try {
+
+            const res = await fetch(
+                `${BASE_URL}/api/matches`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        leagueId: matchLeagueId,
+                        teamA,
+                        teamB,
+                        runs: 0,
+                        wickets: 0,
+                        overs: 0,
+                        lastBall: "",
+                        status: "LIVE",
+                    }),
+                }
+            );
+
+            const data = await res.json();
+
+            console.log(data);
+
+            alert("Match Created Successfully");
+
+            setTeamA("");
+            setTeamB("");
+
+        } catch (err) {
+
+            console.error(err);
+
+            alert("Failed to create match");
+        }
+    };
+    // newly
     return (
         <div className="hero-section admin-container">
 
@@ -420,7 +542,86 @@ function FixedAdmin() {
                     </div>
                 )}
             </div>
+            {/* newly
+             */}
+            <div className="admin-card" style={{ marginTop: "20px" }}>
 
+                <h3>🏏 Create Match</h3>
+
+                <select
+                    value={matchLeagueId}
+                    onChange={(e) =>
+                        setMatchLeagueId(e.target.value)
+                    }
+                >
+                    <option value="">
+                        Select League
+                    </option>
+
+                    {leagues.map((league) => (
+                        <option
+                            key={league._id}
+                            value={league._id}
+                        >
+                            {league.name}
+                        </option>
+                    ))}
+                </select>
+
+                <select
+                    value={teamA}
+                    onChange={(e) =>
+                        setTeamA(e.target.value)
+                    }
+                >
+
+                    <option value="">
+                        Select Team A
+                    </option>
+
+                    {teams.map((team) => (
+
+                        <option
+                            key={team._id}
+                            value={team.name}
+                        >
+                            {team.name}
+                        </option>
+
+                    ))}
+
+                </select>
+
+                <select
+                    value={teamB}
+                    onChange={(e) =>
+                        setTeamB(e.target.value)
+                    }
+                >
+
+                    <option value="">
+                        Select Team B
+                    </option>
+
+                    {teams.map((team) => (
+
+                        <option
+                            key={team._id}
+                            value={team.name}
+                        >
+                            {team.name}
+                        </option>
+
+                    ))}
+
+                </select>
+
+                <button onClick={createMatch}>
+                    Create Match
+                </button>
+
+            </div>
+            {/* newly */}
             <button onClick={handleLogout}>Logout</button>
         </div>
     );

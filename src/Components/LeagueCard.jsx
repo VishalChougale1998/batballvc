@@ -63,6 +63,16 @@ function LeagueCard({ league = {}, showRegister }) {
                             Register
                         </button>
                     )}
+                    {/* newly added auction button */}
+                    <button
+                        className="btn-live-score"
+                        onClick={() =>
+                            navigate(`/league-matches/${league._id}`)
+                        }
+                    >
+                        🔴 Live Scores
+                    </button>
+                    {/* ................... */}
                 </div>
 
             </div>
