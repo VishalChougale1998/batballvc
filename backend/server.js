@@ -388,9 +388,16 @@ app.post("/api/create-order", async (req, res) => {
 
         res.json(order);
 
-    } catch (err) {
-        res.status(500).json({ error: "Order failed" });
     }
+    catch (err) {
+        console.error("RAZORPAY ORDER ERROR:", err);
+
+        res.status(500).json({
+            error: "Order failed",
+            details: err.error?.description || err.message
+        });
+    }
+
 });
 
 app.post("/api/verify-payment", (req, res) => {
