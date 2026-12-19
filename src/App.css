@@ -3,6 +3,8 @@
   box-sizing: border-box;
 }
 
+/* ===== HERO SECTION ===== */
+
 .hero-section {
   min-height: 100vh;
   width: 100%;
@@ -21,6 +23,9 @@
   justify-content: center;
   text-align: center;
   color: white;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .hero-container {
@@ -33,18 +38,6 @@
   height: 90vh;
   object-fit: cover;
   filter: brightness(60%);
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
 }
 
 .hero-content {
@@ -79,6 +72,8 @@
   z-index: -1;
 }
 
+/* ===== LEAGUE CARD ===== */
+
 .league-card {
   background: #1c1c1c;
   border-radius: 12px;
@@ -102,7 +97,8 @@
   color: white;
 }
 
-/* Home page buttons */
+/* ===== HOME PAGE BUTTONS ===== */
+
 .home-btn {
   padding: 15px 30px;
   border: none;
@@ -144,6 +140,8 @@
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
+/* ===== PLAYER PHOTO ===== */
+
 .player-photo {
   width: 40px !important;
   height: 40px !important;
@@ -152,7 +150,8 @@
   display: block !important;
 }
 
-/* buttons */
+/* ===== COMMON BUTTONS ===== */
+
 .white-round {
   background: white;
   color: black;
@@ -197,13 +196,17 @@
   transition: all 0.3s ease;
 }
 
-/* home page css */
-/* ===== MAIN CONTAINER ===== */
+/* ================================================= */
+/* ===== HOME PAGE ===== */
+/* ================================================= */
+
 .home-container {
-  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
   background-size: cover;
   background-position: center;
-  transition: 1s ease-in-out;
+  background-repeat: no-repeat;
+  transition: background-image 1s ease-in-out;
 
   display: flex;
   justify-content: center;
@@ -214,42 +217,61 @@
   position: relative;
 }
 
-/* ===== DARK OVERLAY ===== */
 .home-overlay {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.6);
 }
 
-/* ===== CONTENT ===== */
 .home-content {
   position: relative;
   z-index: 2;
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 15px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  text-align: center;
 }
 
-/* ===== TITLE ===== */
+/* ===== HOME TITLE ===== */
+
 .home-title {
   font-size: 50px;
-  font-weight: bold;
   color: #ffc107;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
-/* ===== SUBTITLE ===== */
+/* ===== HOME SUBTITLE ===== */
+
 .home-subtitle {
   font-size: 18px;
   margin-top: 10px;
+  margin-bottom: 10px;
 }
 
-/* ===== BUTTONS ===== */
+/* ===== HOME BUTTONS ===== */
+
 .home-buttons {
-  margin-top: 30px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-/* ===== PRIMARY BUTTON ===== */
 .btn-primary {
-  background: #ffc107;
-  color: black;
+  background: #28a745;
+  color: white;
   padding: 12px 30px;
   margin: 10px;
   border: none;
@@ -263,7 +285,6 @@
   transform: scale(1.05);
 }
 
-/* ===== SECONDARY BUTTON ===== */
 .btn-secondary {
   background: #0d6efd;
   color: white;
@@ -280,70 +301,96 @@
   transform: scale(1.05);
 }
 
-/* ======================================================== */
-.home-container {
-  height: 100vh;
-  background-size: cover;
-  background-position: center;
+/* ================================================= */
+/* ===== ADVERTISEMENT CAROUSEL ===== */
+/* ================================================= */
+
+.ad-carousel {
+  width: 360px;
+  height: 190px;
+  margin: 20px auto 0;
   position: relative;
-  transition: background-image 1s ease-in-out;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #222;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
-.home-overlay {
-  position: absolute;
+.ad-banner {
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-}
-
-.home-content {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  padding: 0;
   position: relative;
-  z-index: 2;
-  height: 100%;
+  z-index: 1;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  align-items: center;
-  color: white;
-  text-align: center;
+  gap: 7px;
+  z-index: 2;
 }
 
-.home-title {
-  font-size: 50px;
-  color: #ffc107;
-  font-weight: bold;
+.carousel-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #888;
+  cursor: pointer;
 }
 
-.home-subtitle {
-  font-size: 18px;
+.carousel-dots .dot.active {
+  background: #ffc107;
 }
 
-.home-buttons {
-  margin-top: 30px;
-}
+/* ================================================= */
+/* ===== MOBILE RESPONSIVE ===== */
+/* ================================================= */
 
-.btn-primary {
-  background: #28a745;
-  color: white;
-  padding: 12px 30px;
-  margin: 10px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-.btn-secondary {
-  background: #0d6efd;
-  color: white;
-  padding: 12px 30px;
-  margin: 10px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-/* 🔥 MOBILE FIX */
 @media (max-width: 768px) {
+
+  .league-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .league-card {
+    width: 90% !important;
+    margin: 10px 0;
+    padding: 15px;
+  }
+
+  .league-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .form-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  h1,
+  h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
   .home-title {
     font-size: 32px;
   }
@@ -352,29 +399,22 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    gap: 5px;
   }
 
   .home-buttons button {
     width: 80%;
+    max-width: 300px;
+    margin: 5px;
   }
-}
 
-.video-container {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  padding-bottom: 56.25%;
-  /* 16:9 ratio */
-  height: 0;
-  overflow: hidden;
-  border-radius: 12px;
-}
+  .ad-carousel {
+    width: 320px;
+    height: 170px;
+  }
 
-.video-container iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+  .home-subtitle {
+    font-size: 16px;
+  }
 }

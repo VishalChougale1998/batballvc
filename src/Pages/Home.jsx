@@ -1,13 +1,12 @@
+
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "../App.css";
 
-
 function Home() {
     const navigate = useNavigate();
 
-    // ✅ Use images from PUBLIC folder (IMPORTANT)
-    // const images = [raje, logo, rs];
+    // Background images
     const images = [
         "/csm.jpg",
         "/logo.jpeg",
@@ -16,7 +15,7 @@ function Home() {
 
     const [index, setIndex] = useState(0);
 
-    // 🔥 Auto change background every 3 sec
+    // Auto change background every 3 seconds
     useEffect(() => {
         const interval = setInterval(() => {
             setIndex((prev) => (prev + 1) % images.length);
@@ -24,6 +23,35 @@ function Home() {
 
         return () => clearInterval(interval);
     }, []);
+
+    // Advertisement images and advertiser links
+    const banners = [
+        {
+            image: "/ad1.png",
+            link: "https://wa.me/9923810761"
+        },
+        {
+            image: "/ad2.png",
+            link: "https://wa.me/919130588484"
+        },
+        {
+            image: "/ad3.png",
+            link: "https://wa.me/9923810761"
+        }
+    ];
+
+    const [bannerIndex, setBannerIndex] = useState(0);
+
+    // Auto change advertisement every 5 seconds
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setBannerIndex((prev) => (prev + 1) % banners.length);
+        }, 5000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const currentBanner = banners[bannerIndex];
 
     return (
         <div
@@ -39,12 +67,15 @@ function Home() {
             {/* CONTENT */}
             <div className="home-content">
 
-                <h1 className="home-title">BatBall VC App</h1>
+                <h1 className="home-title">
+                    BatBall VC App
+                </h1>
 
                 <p className="home-subtitle">
                     Join your local cricket tournaments
                 </p>
 
+                {/* NAVIGATION BUTTONS */}
                 <div className="home-buttons">
 
                     <button
@@ -62,21 +93,50 @@ function Home() {
                     </button>
 
                 </div>
-                {/* ...................... */}
-                {/* <div className="video-container">
-                    <iframe
-                        src="https://youtu.be/MOHzOZpAL9s?si=iWLVV2IfYZB5IKVt"
-                        title="YouTube video player"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                    />
-                </div> */}
-                <div className="video-container">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/MOHzOZpAL9s?si=iWLVV2IfYZB5IKVt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                {/* CLICKABLE ADVERTISEMENT CAROUSEL */}
+                <div className="ad-carousel">
+
+                    {currentBanner.link ? (
+                        <a
+                            href={currentBanner.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Visit advertiser"
+                        >
+                            <img
+                                src={currentBanner.image}
+                                alt="Advertisement"
+                                className="ad-banner"
+                            />
+                        </a>
+                    ) : (
+                        <img
+                            src={currentBanner.image}
+                            alt="Advertisement"
+                            className="ad-banner"
+                        />
+                    )}
+
+                    {/* CAROUSEL DOTS */}
+                    <div className="carousel-dots">
+
+                        {banners.map((banner, i) => (
+                            <span
+                                key={i}
+                                className={
+                                    bannerIndex === i
+                                        ? "dot active"
+                                        : "dot"
+                                }
+                                onClick={() => setBannerIndex(i)}
+                            />
+                        ))}
+
+                    </div>
+
                 </div>
-                {/* ............................ */}
+
             </div>
 
         </div>
